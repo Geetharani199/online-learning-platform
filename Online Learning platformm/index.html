@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vedanta — Udemy‑style Learning Platform</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo" id="navLogo"><h1>Vedanta</h1></div>
+        <div class="search-wrap">
+            <input id="globalSearch" class="search" type="search" placeholder="Search for anything" />
+            <button class="btn" id="searchBtn">Search</button>
+        </div>
+        <div class="nav-actions">
+            <button class="btn" id="navHomeBtn">Home</button>
+            <button class="btn" id="navCoursesBtn">Courses</button>
+            <button class="btn" id="navMyLearningBtn">My Learning</button>
+            <button class="btn" id="navCartBtn">Cart (<span id="cartCount">0</span>)</button>
+            <span class="pill" id="helloUser" style="display:none"></span>
+            <button class="btn" id="loginBtn">Login</button>
+            <button class="btn primary" id="registerBtn">Sign up</button>
+            <button class="btn" id="logoutBtn" style="display:none">Logout</button>
+          <button id="toggleBtn" onclick="toggleMode()">🌙 Dark</button>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="homeSection">
+        <div class="hero-card">
+            <h1>Learn without limits</h1>
+            <p>Build skills for today, tomorrow, and beyond. Vedanta brings expert‑led courses with lifetime access.
+            </p>
+            <div class="hero-search">
+                <input id="heroSearch" type="search" placeholder="What do you want to learn?" />
+                <button class="btn primary" id="heroBrowse">Browse Courses</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categoriesSection">
+        <h2>Top Categories</h2>
+        <div class="cat-grid">
+            <div class="cat" data-cat="tech">Development</div>
+            <div class="cat" data-cat="design">Design</div>
+            <div class="cat" data-cat="business">Business</div>
+            <div class="cat" data-cat="it">IT & Software</div>
+            <div class="cat" data-cat="marketing">Marketing</div>
+            <div class="cat" data-cat="personal">Personal Development</div>
+        </div>
+    </section>
+
+    <!-- COURSES LIST -->
+    <section class="section" id="coursesSection">
+        <h2>Featured Courses</h2>
+
+        <div class="filters">
+            <input id="filterSearch" type="search" placeholder="Search courses…" />
+            <select id="filterCategory">
+                <option value="all">All Categories</option>
+                <option value="tech">Development</option>
+                <option value="design">Design</option>
+                <option value="business">Business</option>
+                <option value="it">IT & Software</option>
+                <option value="marketing">Marketing</option>
+                <option value="personal">Personal Development</option>
+            </select>
+            <select id="filterLevel">
+                <option value="all">All Levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+            <select id="filterPrice">
+                <option value="all">All Prices</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+            </select>
+        </div>
+
+        <div id="coursesGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- COURSE DETAIL -->
+    <section class="section detail" id="detailSection">
+        <div class="detail-banner">
+            <div class="overlay">
+                <h2 id="detailTitle">Course Title</h2>
+                <p id="detailInstructor">Instructor Name</p>
+            </div>
+        </div>
+
+        <div class="player">
+            <video id="detailVideo" controls playsinline>
+                <source id="detailVideoSrc" src="" type="video/mp4" />
+                Your browser does not support HTML5 video.
+            </video>
+        </div>
+        <div class="progress">
+            <div id="detailProgress" class="fill"></div>
+        </div>
+
+        <div class="purchase">
+            <div class="price" id="detailPrice">₹0</div>
+            <button class="btn primary" id="detailEnroll">Enroll Now</button>
+            <button class="btn" id="detailAddCart">Add to Cart</button>
+            <span class="pill" id="detailBadge"></span>
+        </div>
+
+        <div>
+            <h3>About this course</h3>
+            <p id="detailDesc">—</p>
+        </div>
+
+        <div style="margin-top:18px">
+            <h3>Reviews & Ratings</h3>
+            <div id="reviewsWrap"></div>
+            <div style="margin-top:10px;border:1px solid var(--border);padding:12px;border-radius:10px;background:#fff">
+                <strong>Leave a review</strong>
+                <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                    <span id="starInput" style="font-size:22px;cursor:pointer">★★★★★</span>
+                    <small class="muted">(click to set)</small>
+                </div>
+                <div class="field" style="margin-top:8px">
+                    <textarea id="reviewText" rows="3" placeholder="Share your thoughts…"
+                        style="padding:10px;border-radius:8px;border:1px solid var(--border)"></textarea>
+                </div>
+                <button class="btn primary" id="submitReview">Submit Review</button>
+                <div id="reviewError" class="error"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MY LEARNING -->
+    <section class="section mylearning" id="myLearningSection">
+        <h2>My Learning</h2>
+        <div id="myLearningGrid" class="grid"></div>
+    </section>
+
+    <!-- CART -->
+    <section class="section cart" id="cartSection">
+        <h2>Cart</h2>
+        <div id="cartList" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+            <strong>Total: <span id="cartTotal">₹0</span></strong>
+            <button class="btn primary" id="checkoutBtn">Checkout</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="section" style="margin:0 auto">
+            <div class="footer-grid">
+                <div>
+                    <h3>Student Reviews</h3>
+                    <div class="review">⭐⭐⭐⭐⭐ “Amazing platform! Learned so much.” — Priya</div>
+                    <div class="review">⭐⭐⭐⭐ “Very detailed courses and affordable.” — Arjun</div>
+                </div>
+                <div>
+                    <h3>Vedanta</h3>
+                    <p>Professional courses, lifetime access, and real progress tracking. Built for learners.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AUTH MODALS -->
+    <div class="modal" id="loginModal" aria-hidden="true">
+        <div class="modal-card">
+            <h3>Login</h3>
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" />
+            </div>
+            <div id="loginError" class="error"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button class="btn" id="loginCancel">Cancel</button>
+                <button class="btn primary" id="loginSubmit">Login</button>
+            </div>
+            <p style="margin-top:10px">No account? <a href="#" id="toRegister">Register</a></p>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal" aria-hidden="true">
+        <div class="modal-card">
+            <h3>Create your account</h3>
+            <div class="field"><label>Username</label><input type="text" id="regName" placeholder="Your name" /></div>
+            <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com" />
+            </div>
+            <div class="field"><label>Password</label><input type="password" id="regPassword"
+                    placeholder="At least 6 characters" /></div>
+            <div id="regError" class="error"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button class="btn" id="regCancel">Cancel</button>
+                <button class="btn primary" id="regSubmit">Sign up</button>
+            </div>
+            <p style="margin-top:10px">Already have an account? <a href="#" id="toLogin">Login</a></p>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+     
+</body>
+
+</html>
